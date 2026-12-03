@@ -35,8 +35,19 @@ public class BitbucketPushTrigger extends Trigger<Job<?, ?>> {
     private List<BitbucketRule> rules = new ArrayList<>();
 
     @DataBoundConstructor
-    public BitbucketPushTrigger() {
-        this.secret = Secret.fromString(generateSecret());
+    public BitbucketPushTrigger() {}
+
+    @Override
+    public void start(Job<?, ?> project, boolean newInstance) {
+        super.start(project, newInstance);
+        ensureSecret();
+    }
+
+    /** Generates a secret only when none is set; an existing or user-provided secret is never overwritten. */
+    synchronized void ensureSecret() {
+        if (secretCredentialsId == null && getSecretText().isEmpty()) {
+            this.secret = Secret.fromString(generateSecret());
+        }
     }
 
     static String generateSecret() {
@@ -51,7 +62,8 @@ public class BitbucketPushTrigger extends Trigger<Job<?, ?>> {
 
     @DataBoundSetter
     public void setSecretText(String secretText) {
-        this.secret = Secret.fromString(Util.fixEmptyAndTrim(secretText) == null ? generateSecret() : secretText.trim());
+        String trimmed = Util.fixEmptyAndTrim(secretText);
+        this.secret = trimmed == null ? null : Secret.fromString(trimmed);
     }
 
     public String getSecretCredentialsId() {
@@ -141,10 +153,6 @@ public class BitbucketPushTrigger extends Trigger<Job<?, ?>> {
             return model.includeEmptyValue()
                     .includeAs(ACL.SYSTEM2, item, StringCredentials.class)
                     .includeCurrentValue(secretCredentialsId);
-        }
-
-        public String newSecret() {
-            return generateSecret();
         }
 
         public String webhookUrl(Item item) {

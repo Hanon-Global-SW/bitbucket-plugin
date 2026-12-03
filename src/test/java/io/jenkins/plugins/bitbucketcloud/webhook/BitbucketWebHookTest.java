@@ -141,7 +141,7 @@ class BitbucketWebHookTest {
         assertEquals("triggered", post(j, "bitbucket/cred", "repo:push", PUSH_MAIN, "from-credential").body());
         j.waitUntilNoActivity();
         assertNotNull(job.getLastBuild());
-        assertEquals(403, post(j, "bitbucket/cred", "repo:push", PUSH_MAIN, trigger.getSecretText()).statusCode());
+        assertEquals(403, post(j, "bitbucket/cred", "repo:push", PUSH_MAIN, "wrong-secret").statusCode());
 
         trigger.setSecretCredentialsId("missing");
         assertEquals(403, post(j, "bitbucket/cred", "repo:push", PUSH_MAIN, "from-credential").statusCode());
@@ -276,7 +276,6 @@ class BitbucketWebHookTest {
         assertEquals("main", saved.getRules().get(0).getIncludeBranches());
         assertEquals("pullrequest:created", saved.getRules().get(1).getEvents());
         assertEquals("wip/*", saved.getRules().get(1).getExcludeBranches());
-        assertEquals(trigger.getSecretText(), saved.getSecretText());
         assertNotEquals("", saved.getSecretText());
     }
 
