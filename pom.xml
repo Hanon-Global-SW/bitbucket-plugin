@@ -9,11 +9,12 @@
     <relativePath />
   </parent>
 
+  <groupId>io.jenkins.plugins</groupId>
   <artifactId>bitbucket-cloud</artifactId>
   <version>${revision}${changelist}</version>
   <packaging>hpi</packaging>
   <name>Bitbucket Cloud Plugin</name>
-  <description>Manages Bitbucket Cloud workspace credentials for Jenkins.</description>
+  <description>Connects Bitbucket Cloud webhooks to individual Jenkins jobs and provides Pipeline steps.</description>
   <url>https://github.com/jenkinsci/bitbucket-cloud-plugin</url>
 
   <licenses>
@@ -37,6 +38,11 @@
     <jenkins.version>${jenkins.baseline}.1</jenkins.version>
     <java.level>21</java.level>
     <spotbugs-maven-plugin.version>4.10.4.1</spotbugs-maven-plugin.version>
+    <hpi.strictBundledArtifacts>true</hpi.strictBundledArtifacts>
+    <banObsoleteDependencyOverrides.skip>false</banObsoleteDependencyOverrides.skip>
+    <ban-junit4-imports.skip>false</ban-junit4-imports.skip>
+    <ban-deprecated-stapler.skip>false</ban-deprecated-stapler.skip>
+    <ban-commons-lang-2.skip>false</ban-commons-lang-2.skip>
   </properties>
 
   <dependencyManagement>

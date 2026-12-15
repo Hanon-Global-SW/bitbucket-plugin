@@ -1,0 +1,19 @@
+name: Jenkins Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  security-events: write
+  contents: read
+  actions: read
+
+jobs:
+  security-scan:
+    uses: jenkins-infra/jenkins-security-scan/.github/workflows/jenkins-security-scan.yaml@ce920061bede7ea8764cfcf913f76ff4df5d832f
+    with:
+      java-cache: maven
+      java-version: 21

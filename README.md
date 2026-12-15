@@ -1,6 +1,22 @@
 # Bitbucket Cloud Plugin
 
-Jenkins plugin for managing Bitbucket Cloud workspace credentials and testing read-only access.
+Jenkins plugin for connecting Bitbucket Cloud events to individual jobs, inspired by the
+[GitLab Plugin](https://plugins.jenkins.io/gitlab-plugin/).
+
+Each job has its own webhook URL and event and branch rules. This is useful when application repositories do not contain
+a Jenkinsfile: a job can use a centrally managed Pipeline definition while receiving events from an application
+repository. Configure the job's Pipeline definition and any application repository checkout separately; this plugin
+does not discover repositories or check out source code.
+
+## Choosing a Bitbucket plugin
+
+- [Bitbucket](https://plugins.jenkins.io/bitbucket/) receives push webhooks and matches them to jobs by SCM.
+- [Bitbucket Push and Pull Request](https://plugins.jenkins.io/bitbucket-push-and-pull-request/) supports push and pull
+  request triggers, primarily matching webhook repositories to job SCMs. It also offers a global single-job mode.
+- [Bitbucket Branch Source](https://plugins.jenkins.io/cloudbees-bitbucket-branch-source/) provides Bitbucket branch
+  and pull request discovery for multibranch Pipelines.
+- **Bitbucket Cloud** addresses a job directly through its webhook URL and provides Pipeline steps for common
+  Bitbucket Cloud operations. It does not provide multibranch repository or branch discovery.
 
 ## Configure
 
